@@ -1,0 +1,510 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Auto Captions - Custom UI
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root, [data-theme='light'] {
+    --cap-bg-main: #f8fafc;
+    --cap-bg-card: #ffffff;
+    --cap-bg-card-soft: #f1f5f9;
+    --cap-border-soft: rgba(15,23,42,0.10);
+    --cap-text-main: #0f172a;
+    --cap-text-muted: #64748b;
+    --cap-purple: #7c3aed;
+    --cap-blue: #0284c7;
+}
+
+[data-theme='dark'] {
+    --cap-bg-main: #070912;
+    --cap-bg-card: #0a0d19;
+    --cap-bg-card-soft: #121629;
+    --cap-border-soft: rgba(255,255,255,0.08);
+    --cap-text-main: #f8fafc;
+    --cap-text-muted: #94a3b8;
+    --cap-purple: #8b5cf6;
+    --cap-blue: #38bdf8;
+}
+
+/* ─── Cards ─── */
+.cap-card {
+    background: var(--cap-bg-card);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 18px 45px rgba(15,23,42,0.06);
+}
+
+/* ─── Tabs (Left Panel) ─── */
+.cap-tabs {
+    display: flex;
+    background: var(--cap-bg-card-soft);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.cap-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    color: var(--cap-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.cap-tab:hover {
+    color: var(--cap-text-main);
+}
+
+.cap-tab.active {
+    background: linear-gradient(135deg, var(--cap-purple), var(--cap-blue));
+    color: white;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+
+/* ─── Inputs & Buttons ─── */
+.cap-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cap-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.cap-input {
+    background: var(--cap-bg-card);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--cap-text-main);
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.cap-input:focus {
+    outline: none;
+    border-color: var(--cap-purple);
+}
+
+.cap-btn-secondary {
+    background: var(--cap-bg-card-soft);
+    border: 1px solid var(--cap-border-soft);
+    color: var(--cap-purple);
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cap-btn-secondary:hover {
+    background: rgba(124, 58, 237, 0.05);
+    border-color: var(--cap-purple);
+}
+
+.cap-btn-outline {
+    background: transparent;
+    border: 1px solid var(--cap-border-soft);
+    color: var(--cap-purple);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.cap-btn-outline:hover {
+    background: rgba(124, 58, 237, 0.05);
+    border-color: var(--cap-purple);
+}
+
+.primary-btn {
+    width: 100%;
+    height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--cap-purple), var(--cap-blue));
+    color: white;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.primary-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+}
+
+.primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ─── Options Card ─── */
+.cap-option-card {
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--cap-bg-card);
+}
+
+.cap-toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: var(--cap-bg-card-soft);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.cap-toggle-switch.on {
+    background: var(--cap-purple);
+    border-color: var(--cap-purple);
+}
+
+.cap-toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cap-toggle-switch.on::after {
+    transform: translateX(20px);
+}
+
+/* ─── Dropzone ─── */
+.cap-dropzone {
+    border: 2px dashed var(--cap-border-soft);
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    background: var(--cap-bg-card-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cap-dropzone:hover {
+    border-color: var(--cap-purple);
+    background: rgba(124, 58, 237, 0.02);
+}
+
+.cap-dropzone-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--cap-purple);
+    margin: 0 auto 12px;
+}
+
+.cap-dropzone-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cap-text-main);
+}
+
+.cap-file-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--cap-bg-card-soft);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* ─── Right Panel (Editor) ─── */
+.cap-mode-tabs {
+    display: flex;
+    background: var(--cap-bg-card-soft);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.cap-mode-tab {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cap-text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cap-mode-tab.active {
+    background: var(--cap-bg-card);
+    color: var(--cap-purple);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.caption-empty-state {
+    min-height: 320px;
+    border: 1px dashed rgba(124,58,237,0.25);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.caption-table {
+    margin-top: 16px;
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.caption-table-header {
+    display: grid;
+    grid-template-columns: 140px 140px 1fr 100px;
+    background: var(--cap-bg-card-soft);
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cap-text-muted);
+}
+
+.caption-empty-row {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cap-text-muted);
+}
+
+.caption-row {
+    display: grid;
+    grid-template-columns: 140px 140px 1fr 100px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--cap-border-soft);
+    align-items: center;
+}
+
+.caption-row:hover {
+    background: var(--cap-bg-card-soft);
+}
+
+.caption-table-input {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--cap-text-main);
+    font-size: 14px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.caption-table-input:focus {
+    outline: none;
+    background: var(--cap-bg-card);
+    border-color: var(--cap-purple);
+}
+
+.caption-row-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.caption-action-btn {
+    background: transparent;
+    border: none;
+    color: var(--cap-text-muted);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.caption-action-btn:hover {
+    background: var(--cap-bg-card);
+    color: var(--cap-text-main);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.caption-action-btn.delete:hover {
+    color: #ef4444;
+}
+
+/* ─── Paragraph View ─── */
+.cap-paragraph-view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cap-paragraph-textarea {
+    width: 100%;
+    min-height: 300px;
+    padding: 20px;
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 14px;
+    background: var(--cap-bg-card);
+    color: var(--cap-text-main);
+    font-size: 15px;
+    line-height: 1.8;
+    resize: vertical;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.cap-paragraph-textarea:focus {
+    outline: none;
+    border-color: var(--cap-purple);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.08);
+}
+
+.cap-paragraph-meta {
+    display: flex;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--cap-bg-card-soft);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--cap-text-muted);
+    font-weight: 600;
+}
+
+.cap-paragraph-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ─── Word View ─── */
+.cap-word-view {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cap-word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 24px;
+    background: var(--cap-bg-card);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 14px;
+    min-height: 300px;
+    align-content: flex-start;
+    line-height: 2;
+}
+
+.cap-word-chip {
+    display: inline-flex;
+    padding: 4px 10px;
+    background: rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cap-text-main);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+[data-theme='dark'] .cap-word-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cap-word-chip:hover {
+    background: rgba(124, 58, 237, 0.1);
+    border-color: var(--cap-purple);
+    color: var(--cap-purple);
+    transform: translateY(-1px);
+}
+
+.cap-word-break {
+    flex-basis: 100%;
+    height: 0;
+}
+
+/* ─── Download Bar ─── */
+.cap-download-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--cap-bg-card-soft);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.cap-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--cap-bg-card);
+    border: 1px solid var(--cap-border-soft);
+    border-radius: 8px;
+    color: var(--cap-text-main);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cap-download-btn[onclick*="txt"] { color: #64748b; }
+.cap-download-btn[onclick*="txt"]:hover { background: #64748b; color: white; border-color: transparent; }
+
+.cap-download-btn[onclick*="srt"] { color: #8b5cf6; }
+.cap-download-btn[onclick*="srt"]:hover { background: #8b5cf6; color: white; border-color: transparent; }
+
+.cap-download-btn[onclick*="doc"] { color: #3b82f6; }
+.cap-download-btn[onclick*="doc"]:hover { background: #3b82f6; color: white; border-color: transparent; }
+
+.cap-download-btn[onclick*="pdf"] { color: #ef4444; }
+.cap-download-btn[onclick*="pdf"]:hover { background: #ef4444; color: white; border-color: transparent; }
+
+/* ─── Spin animation ─── */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
