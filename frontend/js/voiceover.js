@@ -459,14 +459,7 @@ const Voiceover = (() => {
                     <button class="vo-result-more" title="More"><i data-lucide="more-horizontal"></i></button>
                 </div>
                 <div class="vo-result-excerpt">${excerpt}</div>
-                <div class="vo-result-wave" id="vo-rwave-${idx}">${resultWaveBars()}</div>
-                <div class="vo-result-playback">
-                    <button class="vo-result-play-btn" id="vo-rplay-${idx}" onclick="Voiceover._playResult(${idx})" title="Play">
-                        <i data-lucide="play"></i>
-                    </button>
-                    <span class="vo-result-duration" id="vo-rdur-${idx}">00:00 / ${fmtDuration(duration)}</span>
-                    <span class="vo-result-vol"><i data-lucide="volume-2"></i></span>
-                </div>
+                <div class="wave-player" data-audio-filename="${audioUrl.split('/').pop()}"></div>
                 <div class="vo-result-actions">
                     ${audioUrl ? `<button class="vo-result-btn download-mp3" onclick="Voiceover._downloadResult('${audioUrl}','mp3')"><i data-lucide="download"></i> Download MP3</button>` : ''}
                     ${wavUrl ? `<button class="vo-result-btn download-wav" onclick="Voiceover._downloadResult('${wavUrl}','wav')"><i data-lucide="download"></i> Download WAV</button>` : `<button class="vo-result-btn download-wav" disabled style="opacity:0.3;cursor:not-allowed;"><i data-lucide="download"></i> Download WAV</button>`}
@@ -476,6 +469,7 @@ const Voiceover = (() => {
         }).join('');
 
         if (window.refreshIcons) window.refreshIcons();
+        if (window.AudioPlayer) window.AudioPlayer.initAll();
     }
 
     // ── Actions ─────────────────────────────────────────────────────────────

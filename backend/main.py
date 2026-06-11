@@ -202,6 +202,16 @@ async def create_thumbnail(media_id: str = Form(...)):
         raise HTTPException(404, "Media not found")
     return {"thumbnail_path": media.get("thumbnail_path")}
 
+@app.get("/api/audio/{filename}/waveform")
+async def get_audio_waveform(filename: str):
+    from waveform import generate_waveform_peaks
+    try:
+        return await generate_waveform_peaks(filename)
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 
 # ─── Link Preview ─────────────────────────────────────────────────────────────
 

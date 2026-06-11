@@ -1,0 +1,130 @@
+/* audio-player.css */
+
+.wave-player {
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-soft, rgba(15, 23, 42, 0.10));
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+[data-theme="dark"] .wave-player {
+    background: var(--bg-card, #171717);
+    border-color: var(--border-soft, #2a2a2a);
+}
+
+.waveform {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.wave-bar {
+    width: 3px;
+    border-radius: 999px;
+    background: var(--wave-unplayed, rgba(79, 70, 229, 0.28));
+    transition: background 0.15s ease, height 0.2s ease;
+    flex-grow: 1; /* Allow bars to stretch slightly to fill evenly */
+    max-width: 4px; /* But keep them thin */
+}
+
+[data-theme="dark"] .wave-bar {
+    background: var(--wave-unplayed, rgba(255, 255, 255, 0.18));
+}
+
+.wave-bar.played {
+    background: var(--accent, #4f46e5);
+}
+
+[data-theme="dark"] .wave-bar.played {
+    background: var(--accent, #10a37f);
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.play-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent, #4f46e5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.2s ease;
+}
+
+[data-theme="dark"] .play-btn {
+    background: var(--accent, #10a37f);
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+}
+
+.play-btn:active {
+    transform: scale(0.95);
+}
+
+.play-icon {
+    font-size: 16px;
+    line-height: 1;
+    margin-left: 2px; /* Visual center adjustment for play icon */
+}
+
+.play-btn.is-playing .play-icon {
+    margin-left: 0; /* Pause icon is usually centered naturally */
+}
+
+.time-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted, #64748b);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .time-label {
+    color: var(--text-muted, #a3a3a3);
+}
+
+/* Skeleton loader for waveform */
+.waveform.loading .wave-bar {
+    animation: wave-skeleton 1.2s infinite ease-in-out alternate;
+}
+
+@keyframes wave-skeleton {
+    0% { height: 6px; opacity: 0.5; }
+    100% { height: 32px; opacity: 1; }
+}
+
+.spin {
+    animation: ap-spin 1s linear infinite;
+}
+
+@keyframes ap-spin {
+    100% { transform: rotate(360deg); }
+}
+
+.wave-error {
+    color: #ef4444;
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+    padding: 10px 0;
+}
